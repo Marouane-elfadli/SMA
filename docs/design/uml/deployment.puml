@@ -1,0 +1,20 @@
+@startuml deployment
+skinparam shadowing false
+node "Simulation host" {
+  component "Mosquitto broker\n(1883, ACL, password file)" as MB
+  component "EndDeviceAgent x N\n(one MQTT client each)" as EDA
+  component "GatewayAgent x G" as GWA
+  component "NetworkServerAgent" as NSA
+  component "ApplicationAgent x 3" as APA
+  component "Radio simulator\n(ALOHA collisions, ToA)" as RAD
+  database "KB: lorawan_kb.owl" as KB
+}
+EDA --> MB : MQTT 3.1.1
+GWA --> MB
+NSA --> MB
+APA --> MB
+EDA ..> RAD : uplinks (simulated radio)
+RAD ..> GWA : receptions
+EDA ..> KB : queries
+NSA ..> KB
+@enduml

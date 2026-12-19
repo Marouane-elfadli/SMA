@@ -1,0 +1,21 @@
+\subsection{Live validation over Mosquitto}
+\label{sec:live}
+We run $N{=}30$ agents (3 seeds) over a real Mosquitto broker with the protocol of Section~\ref{sec:arch}: load messages, consensus estimates, choice and acknowledgement topics, downlink commands and state confirmations. Selfish stays unchanged by design. Nash and centralised converge in all runs (welfare 41.5$\to$42.2 on average; Nash needs about 2\,300 publishes, centralised 40). Consensus reaches an $\varepsilon$-Nash profile (max regret 0.005, below $\varepsilon{=}0.01$) in all runs, but our strict stopping rule declared convergence in only 2 of 3 runs within 100 iterations; it needs 38\,835 publishes, 17 times more than Nash. Every downlink is confirmed by a state message. In the crash case an agent is killed (socket closed without DISCONNECT) during the consensus; the broker publishes its Last Will, the survivors drop it from the membership and restart. The remaining agents reach a regret of 0.005; the welfare drops (41.5$\to$40.9) mainly because the crashed device no longer contributes, and one run out of three declared convergence within the cap. This validates failure detection with LWT on a small system; it does not demonstrate scale (see Section~\ref{sec:disc}). Finally, the CNP runs live over the broker with 24 agents and yields the same allocation as the offline implementation with the same admission level ($\varphi{=}0.2$); the Q-learning scenario was evaluated offline only.
+
+\begin{table}[t]
+\caption{Live runs over Mosquitto ($N{=}30$, 3 seeds). Crash: one agent killed during the consensus.}
+\label{tab:live}
+\centering\small
+\begin{tabular}{llccrr}
+\toprule
+strategy & crash & conv. & regret & iter. & publishes\\
+\midrule
+selfish & no & 1.00 & 0.073 & 0 & 0\\
+Nash & no & 1.00 & 0.000 & 68.7 & 2\,307\\
+consensus & no & 0.67 & 0.005 & 40.3 & 38\,835\\
+consensus & yes & 0.33 & 0.005 & 72.0 & 67\,121\\
+centralised & no & 1.00 & 0.009 & 1 & 40\\
+\bottomrule
+\end{tabular}
+\end{table}
+

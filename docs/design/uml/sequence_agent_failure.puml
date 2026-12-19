@@ -1,0 +1,34 @@
+@startuml sequence_agent_failure
+title Error case: an agent disconnects during the consensus
+skinparam shadowing false
+autonumber
+participant "EndDeviceAgent k\n(crashes)" as Ek
+participant "MQTT broker\n(Mosquitto)" as B
+participant "EndDeviceAgent j\n(overlay neighbour)" as Ej
+participant "NetworkServerAgent" as N
+
+Ek -> B : CONNECT with Last Will\n(sma/agent/k/statut = "offline", retained, QoS 1)
+Ek -> B : publish sma/agent/k/statut = "online" (retained)
+loop consensus rounds of cycle c
+  Ek -> B : publish lora/consensus/c/estimate/k
+  B -> Ej : estimate of k
+end
+Ek -[#red]x B : connection lost (no DISCONNECT packet)
+B -> B : keep-alive expires
+B -> Ej : Last Will: sma/agent/k/statut = "offline"
+B -> N : Last Will: sma/agent/k/statut = "offline"
+N -> N : remove k from the overlay, increment cycle (c+1)
+N -> B : publish sma/ns/cycle = "restart" (retained)
+B -> Ej : restart c+1
+Ej -> Ej : recompute Metropolis weights without k,\nreset estimate from its own contribution
+alt overlay still connected
+  loop consensus rounds of cycle c+1
+    Ej -> B : publish lora/consensus/c+1/estimate/j
+  end
+  N -> B : sma/ns/cycle = "converged"
+else overlay split or neighbour set empty
+  N -> B : sma/ns/cycle = "timeout"
+  N -> N : keep previous configuration for isolated agents
+end
+note over Ek, N : The load of k stays in the estimate only if k is still transmitting;\nits last retained state tells the NS which resource it occupied.
+@enduml

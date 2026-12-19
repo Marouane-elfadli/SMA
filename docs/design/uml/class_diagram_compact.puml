@@ -1,0 +1,54 @@
+@startuml class_diagram_compact
+skinparam dpi 220
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam defaultFontSize 9
+skinparam nodesep 6
+skinparam ranksep 14
+hide empty members
+abstract class Agent {
+  +start()
+  +stop()
+}
+abstract class UtilityAgent {
+  +decide()
+}
+class EndDeviceAgent
+class GatewayAgent
+class NetworkServerAgent
+class ApplicationAgent
+class UtilityFunction {
+  w, c
+}
+class KnowledgeBase {
+  +query()
+}
+class Sensor
+class Actuator
+class MqttClient {
+  +publish()
+  +subscribe()
+}
+class Message
+abstract class Strategy {
+  +decide()
+}
+abstract class ConsensusAlgorithm
+class Game
+Agent <|-- UtilityAgent
+UtilityAgent <|-- EndDeviceAgent
+Agent <|-- GatewayAgent
+Agent <|-- NetworkServerAgent
+Agent <|-- ApplicationAgent
+Agent *-- "1" MqttClient
+Agent o-- "1" KnowledgeBase
+UtilityAgent *-- "1" UtilityFunction
+EndDeviceAgent *-- Sensor
+EndDeviceAgent *-- Actuator
+EndDeviceAgent o-- "1" Strategy
+Strategy ..> Game
+Strategy o-- ConsensusAlgorithm
+MqttClient ..> Message
+NetworkServerAgent o-- "1..*" GatewayAgent
+NetworkServerAgent o-- "0..*" EndDeviceAgent
+@enduml

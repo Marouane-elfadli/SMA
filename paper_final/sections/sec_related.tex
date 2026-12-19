@@ -1,0 +1,116 @@
+\section{Background and Related Work}
+\label{sec:related}
+We follow the reasoning chain \emph{literature search} $\rightarrow$ \emph{selection of relevant studies} $\rightarrow$ \emph{critical comparative analysis} $\rightarrow$ \emph{research gap} $\rightarrow$ \emph{research questions} $\rightarrow$ \emph{contributions}. Section~\ref{sec:method} describes how the studies were found and selected, Section~\ref{sec:themes} summarises them by theme, Section~\ref{sec:compare} compares them critically, and Section~\ref{sec:gap} derives the research gap, the research questions and the contributions from that comparison.
+
+\subsection{Literature Search Methodology}
+\label{sec:method}
+\textbf{Sources.} The search used a web search engine whose results point to publisher and repository pages: IEEE Xplore, ACM Digital Library, MDPI, PubMed Central, arXiv and the authors' institutional pages. Subscription indexes such as Scopus or Web of Science were \emph{not} queried; this limits the coverage and is stated in Section~\ref{sec:threats}. Foundational references (LoRaWAN specification, ETSI rules, congestion-game theory, consensus) were taken from the standards and textbooks of the course and checked one by one.
+
+\textbf{Queries.} Five keyword blocks were combined with Boolean operators (Table~\ref{tab:queries}); 10 query strings were issued between November 22 and 29, 2026.
+\begin{table}[t]
+\caption{Keyword blocks and query templates.}
+\label{tab:queries}
+\centering\footnotesize
+\begin{tabular}{@{}p{0.6cm}p{6.9cm}@{}}
+\toprule
+Block & Terms (joined with OR)\\
+\midrule
+A & LoRaWAN, LoRa\\
+B & spreading factor, SF, resource allocation, adaptive data rate, ADR\\
+C & game theory, Nash equilibrium, congestion game, price of anarchy, reinforcement learning, multi-agent\\
+D & distributed, decentralized, consensus, gossip\\
+E & duty cycle, fairness, scalability\\
+\midrule
+\multicolumn{2}{@{}p{7.5cm}}{Templates: A AND B AND C; A AND B AND E; A AND D; A AND B AND (survey OR review); MQTT AND multi-agent AND (consensus OR coordination).}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Period and language.} We covered 2016 (the first LoRaWAN scalability studies~\cite{bor2016}) to November 2026, English-language documents only. The emphasis was on 2020--2026 to complement the foundational works.
+
+\textbf{Inclusion criteria} (all required): (I1) the work addresses LoRa/LoRaWAN or a closely related coordination mechanism (for the MQTT block, multi-agent coordination over publish/subscribe); (I2) it proposes, analyses or surveys an allocation or coordination mechanism (SF, channel, power, duty cycle, load balancing); (I3) it is peer-reviewed, or a preprint from a recognised repository whose content we could read in full. \textbf{Exclusion criteria}: (E1) not about LoRa/LoRaWAN resource management (for instance UAV data-collection or edge-offloading papers without a LoRa model); (E2) blog posts and vendor material; (E3) a conference version superseded by an extended version by the same authors (only the extended version is kept); (E4) documents we could not access in full.
+
+\textbf{Selection process.} The 10 queries returned 100 records (10 per query, with overlaps). Records were screened on title and snippet against E1 and E2, then opened and read at abstract or full-text level. Thirteen documents were opened; twelve were retained, ten of them new in this round and two (Tolio~\cite{tolio2020}, Fawaz~\cite{fawaz2021}) re-read from the first search round; one was excluded under E3. Each retained study was analysed with the same grid: problem and approach, contributions and results, limitations, and relation to our problem (Table~\ref{tab:compare}). Surveys~\cite{jouhari2023,farhad2023} are used to identify open challenges rather than compared line by line. The grid entries come from the text we could read; a statement such as ``not modelled'' means that we did not find it in the parts we read, not that the authors prove its absence.
+
+\subsection{Thematic Review}
+\label{sec:themes}
+\textbf{Scalability and collisions.} Bor et al.\ show that LoRa networks with static parameters do not scale and that dynamic parameter selection and additional sinks help~\cite{bor2016}. Van den Abeele et al.\ study large deployments in ns-3~\cite{vandenabeele2017}. At link level, Croce et al.\ show that spreading factors are only quasi-orthogonal and that same-SF collisions often end in capture~\cite{croce2018,croce2020}; S{\o}rensen et al.\ derive an analytical frame success probability~\cite{sorensen2019}. Our collision model is the simplest one (pure ALOHA per (channel, SF)) and the final version discusses this choice. Two recent surveys confirm that scalability is still open: Jouhari et al.\ note that densification cannot remove the limits imposed by downlink duty cycle and that SF fairness schemes ignore time-varying traffic~\cite{jouhari2023}, and Farhad and Pyun observe that many learning-based methods lack online validation and ignore downlink~\cite{farhad2023}.
+
+\textbf{Centralised and analytical allocation.} Hoeller et al.\ analyse single-cell ADR~\cite{hoeller2020}, Tiurlikova et al.\ propose an SF assignment method~\cite{tiurlikova2018}, and Abdelfadeel et al.\ allocate data rates and powers for fairness~\cite{abdelfadeel2018}. Lyu et al.\ optimise SF, power and duty cycle to maximise the minimum throughput with stochastic geometry~\cite{lyu2020}. These designs compute an allocation for the whole cell; they do not study what happens when devices decide by themselves.
+
+\textbf{Game-theoretic allocation.} Tolio et al.\ model each device as a player of a Bayesian game against the rest of the network~\cite{tolio2020}; the authors themselves point out the risk of myopic deviations and the need for a more reactive design for large cells. Fawaz et al.\ define games between operators for SF and channel assignment, with a semi-distributed best-response algorithm and the duty cycle as a constraint~\cite{fawaz2021}. Toro-Betancur et al.\ let each node learn its SF and power with no-regret learning and prove convergence to an $\varepsilon$-coarse correlated equilibrium, with a simulator that includes duty-cycle limits~\cite{toro2023}.
+
+\textbf{Learning-based allocation.} Lin et al.\ combine matching for channels with an attention-based multi-agent reinforcement learning for SF and power in multi-gateway networks~\cite{lin2025}, Ahmed et al.\ apply MAPPO to UAV-assisted LoRa~\cite{ahmed2026}, and Ariyoshi et al.\ run a distributed bandit on real hardware with 10 to 30 devices~\cite{ariyoshi2025}.
+
+\textbf{Cooperation and messaging.} Delbruel et al.\ federate gateways with gossip overlays and consensus-based election, and measure a 417-device deployment~\cite{delbruel2020}. Outside LoRa, multi-agent publish/subscribe frameworks with decentralised election exist, for example for cloud-edge robot coordination~\cite{chen2025agentflow}; MQTT itself is standardised~\cite{mqtt311}.
+
+\textbf{Theory.} In a congestion game each player selects resources whose payoff depends on the number of users, and Rosenthal proved that a pure Nash equilibrium always exists through an exact potential~\cite{rosenthal1973}. Monderer and Shapley generalised this to potential games~\cite{monderer1996}; with player-specific payoffs, as in our weighted setting, the property must be examined separately~\cite{milchtaich1996}. The price of anarchy compares the worst equilibrium with the social optimum~\cite{koutsoupias1999}, and fairness is measured with Jain's index~\cite{jain1984}. A utility-based agent chooses the action that maximises its expected utility~\cite{russell2020,shoham2009}; average consensus lets networked agents reach a global average through local exchanges, with a speed governed by the second largest eigenvalue modulus of the mixing matrix~\cite{olfati2007}.
+
+
+\textbf{Learning and market-based coordination.} Reinforcement learning is the natural alternative to equilibrium computation when agents cannot observe the others. Q-learning~\cite{watkins1992} learns action values from experience; its tendency to overestimate them motivated Double Q-learning~\cite{hasselt2010}; textbooks~\cite{sutton2018} and surveys of multi-agent RL~\cite{busoniu2008} warn that independent learners face a non-stationary environment, since the other agents learn at the same time~\cite{tan1993}. In LoRa, no-regret and bandit learners~\cite{toro2023,ariyoshi2025} and attention-based multi-agent RL~\cite{lin2025} were reported to outperform ADR. At the other end, the Contract Net Protocol~\cite{smith1980} allocates tasks through announcement, bids and awards, and is a classical mechanism for task allocation in multi-agent systems; we did not find it applied to LoRaWAN resource allocation in the works we read.
+
+\subsection{Critical Comparative Analysis}
+\label{sec:compare}
+\begin{table*}[t]
+\caption{Comparison of the main studies. ``Ours'' is the work reported here. Entries summarise what we read in each paper; PoA: price of anarchy.}
+\label{tab:compare}
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}p{2.1cm}p{3.5cm}p{3.7cm}p{4.2cm}p{3.4cm}@{}}
+\toprule
+Reference (year) & Problem and approach & Contributions and results & Limitations & Link with our problem\\
+\midrule
+Bor et al.~\cite{bor2016} (2016) & Scalability of LoRa; simulation with LoRaSim & Static parameters and a single sink do not scale; dynamic parameters and more sinks help & Diagnosis of the limits; no equilibrium or agent-level analysis & Motivation for adaptive allocation\\
+Van den Abeele et al.~\cite{vandenabeele2017} (2017) & Large-scale LoRaWAN in ns-3; compares SF assignment strategies & PDR as a function of density and SF strategy & Compares fixed strategies; devices do not react to each other & Baselines (random, fixed SF)\\
+Tiurlikova et al.~\cite{tiurlikova2018} (2018) & SF assignment to improve scalability & Min-energy SF assignment hurts scalability; alternative assignment & SF only; no channel, no agent coordination & Shows the selfish minimum-energy rule is a poor baseline\\
+Abdelfadeel et al.~\cite{abdelfadeel2018} (2018, preprint) & Fair data-rate allocation and power control; LoRaSim & Higher fairness than compared schemes in most settings & Simulation only; fairness degrades as nodes, rate or packet length grow & Fairness metric; cell-wide allocation\\
+Tolio et al.~\cite{tolio2020} (2020) & Bayesian game, one device vs.\ the rest; SF only; ns-3, 1\,000--5\,000 devices & Distributed rule from the SF distribution; better than standard in small cells & Single gateway, same-SF collisions only; myopic deviations; worse in large cells; no duty cycle or priority & Closest per-device game; we add duty cycle, channels, criticality, PoA\\
+Delbruel et al.~\cite{delbruel2020} (2020) & Federation of gateways; gossip overlay, consensus election; real test with 417 devices and 17 gateways & Channel occupation $-45\%$; 20\,\% more devices join & Coordinates gateways, not end devices; no game theory, no MQTT; security left open & Evidence that consensus is usable in LoRaWAN; we place it among device agents\\
+Lyu et al.~\cite{lyu2020} (2020, preprint) & Stochastic-geometry model; SF, power and duty cycle jointly for max-min throughput & Reduces near--far unfairness; semi-closed-form success probability & Static optimisation; pure ALOHA, no inter-SF interference, Rayleigh fading & Duty cycle as a design variable; no dynamics or failures\\
+Fawaz et al.~\cite{fawaz2021} (2021) & Games between operators for SF and channel; best response, semi-distributed & Pure NE proved; duty cycle as constraint; better throughput and PDR than ADR & Players are operators; network server computes; no criticality classes found; simulation & Closest game formulation; we use devices as players\\
+Toro-Betancur et al.~\cite{toro2023} (2023) & No-regret learning of SF and power by each node & Proved $\varepsilon$-coarse correlated equilibrium; up to 12\,\% higher PDR than ADR, MinSF, Tolio & Simulation only; slower under high traffic; needs gateway feedback; equilibrium is coarse, no PoA found & Closest distributed method; we study Nash, PoA and peer consensus\\
+Lin et al.~\cite{lin2025} (2025) & Matching (channels) + attention multi-agent RL (SF, power); multi-gateway & Higher energy efficiency than ADR, EF-LoRa, random & Centralised training with global knowledge; simulation; fixed traffic assumptions & Shows the learning alternative; no equilibrium analysis\\
+Ariyoshi et al.~\cite{ariyoshi2025} (2025) & Distributed bandit (channel, power, bandwidth); real hardware & Higher success and energy efficiency than fixed, ADR-Lite & 10--30 devices, one SF, 5 channels, duty cycle not a focus & Real-hardware evidence; small scale\\
+Ahmed et al.~\cite{ahmed2026} (2026) & MAPPO for UAV-assisted LoRa & Up to 39\,\% energy-efficiency gain over VDN & UAV setting; three seeds; simulation & Context of MARL; not a fixed-gateway case\\
+Chen and Shiu~\cite{chen2025agentflow} (2025, preprint) & Pub/sub multi-agent framework with decentralised election (MQTT bridge) & Task success 98.5\,\% in simulated warehouse swarms & Not LoRa; no radio constraints & Pub/sub coordination, but no spectrum game\\
+\midrule
+\textbf{Ours} & Utility agents, congestion game with duty cycle and capacity, seven scenarios (incl.\ Q-learning and CNP) over a real MQTT broker & PoA and PoS, PDR, fairness, energy, message and downlink cost, failure handling (Section~\ref{sec:results}) & Simulated radio; small live scale; see Section~\ref{sec:threats} and Section~\ref{sec:disc} & ---\\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+Table~\ref{tab:compare} shows four patterns. (P1)~Game-theoretic and learning works optimise PDR, throughput or energy, and the duty cycle appears as a constraint or a simulator parameter~\cite{fawaz2021,toro2023}; in the parts we read, none of them gives devices different weights according to the criticality of the application. (P2)~Equilibrium results are about \emph{existence and convergence}~\cite{fawaz2021,toro2023}; in the works we examined, the \emph{efficiency} of the equilibrium compared with a social optimum is not quantified. (P3)~Coordination relies on a central element: the network server~\cite{fawaz2021}, periodic gateway feedback~\cite{toro2023}, centralised training~\cite{lin2025} or acknowledgement feedback~\cite{ariyoshi2025}. Consensus was used to coordinate \emph{gateways}~\cite{delbruel2020}, not the device-side agents, and no work runs the coordination over a standard publish/subscribe layer with failure detection. (P4)~Evaluations are mostly simulations, the real-hardware study is small~\cite{ariyoshi2025}, and the surveys list missing online validation and missing downlink modelling as open issues~\cite{farhad2023,jouhari2023}.
+
+\subsection{Research Gap, Research Questions and Contributions}
+\label{sec:gap}
+From P1--P4 we derive five limitations that remain insufficiently addressed:
+\begin{itemize}
+\item \textbf{L1 (criticality and regulation).} Allocation games do not tie regulatory constraints and application criticality to the agents' utility.
+\item \textbf{L2 (efficiency of equilibria).} Existence and convergence are shown, but the loss caused by selfish equilibria against a social optimum is not measured for LoRa allocation.
+\item \textbf{L3 (coordination without a central element).} Peer-to-peer coordination among device agents, its convergence speed, its message cost and its behaviour under agent or gateway failure are not characterised.
+\item \textbf{L4 (evidence under realistic exchange).} Scalability claims rest on simulations that do not execute the control protocol; downlink scarcity and online behaviour are rarely included.
+\item \textbf{L5 (advanced coordination on a common footing).} Learning-based~\cite{toro2023,lin2025,ariyoshi2025} and market-like coordination are rarely compared with equilibrium and consensus baselines on one model, with the communication and reconfiguration (downlink) cost made explicit.
+\end{itemize}
+Table~\ref{tab:rq} maps each limitation to a research question and to a contribution of this paper.
+\begin{table}[t]
+\caption{From limitations to research questions and contributions.}
+\label{tab:rq}
+\centering\footnotesize
+\begin{tabular}{@{}p{0.9cm}p{1.4cm}p{4.8cm}@{}}
+\toprule
+Gap & Question & Contribution\\
+\midrule
+L1 & RQ4 & Utility $w_i\,\mathrm{PDR}_i-c\,\hat e_i$ with criticality weights, duty-cycle and capacity constraints from a knowledge base\\
+L2 & RQ1 & Price of anarchy and of stability under a convention valid for non-positive utilities; exact potential for the homogeneous case\\
+L3 & RQ2 & Average consensus among device agents, with failure detection by MQTT Last Will; convergence and cost measured\\
+L4 & RQ3 & Scenarios compared from 100 to 1\,000 devices, plus live execution over a real broker\\
+L5 & RQ5 & Asynchronous KB-masked Q-learning agents and a Contract Net Protocol with automatic admission level, compared with Nash and consensus on messages, downlinks and PDR\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Novelty.} Combining multi-agent systems, game theory, consensus and MQTT is not new in itself, and each ingredient exists in the literature. Our claim is narrower. First, we evaluate selfish, Nash, peer-consensus, centralised, learning-based and Contract-Net allocation on \emph{the same} model and the same metrics, so that the gap between equilibrium and optimum (RQ1) and the price of removing the central element (RQ2) become measurable. Second, the utility couples criticality, energy and regulatory constraints, which the closest works treat separately. Third, the protocols are executed through a real MQTT broker, including a crash scenario. We also report negative results, for example when consensus does not scale in messages, when Double Q-learning brings no gain over single Q-learning, and when learning hurts at light load. These claims are limited to the studies listed in Table~\ref{tab:compare}.
+
+\subsection{Threats to the Validity of the Review}
+\label{sec:threats}
+The review is not a systematic review in the strict sense. (i)~Only open web indexes were used and Scopus or Web of Science were not queried, so some relevant papers may be missing. (ii)~Ten query strings and one reader per paper leave room for selection bias; the full query list and criteria in Section~\ref{sec:method} allow another researcher to repeat and extend the search. (iii)~For several papers we read the abstract and the parts of the text that were accessible; limitations marked ``not found'' should be read as ``not found in what we read''. (iv)~Three entries are preprints~\cite{lyu2020,abdelfadeel2018,chen2025agentflow} whose peer-review status we could not confirm, and one study is accepted but not yet in proceedings~\cite{ahmed2026}.

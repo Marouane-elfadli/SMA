@@ -1,0 +1,4 @@
+E1 done 224s
+E2 done 396s
+E3 done 543s
+E4 done 648s

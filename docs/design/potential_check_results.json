@@ -1,0 +1,23 @@
+{
+  "homogeneous": {
+    "instances": 60,
+    "all_have_pne": true,
+    "share_fip": 1.0,
+    "share_exact_potential": 1.0,
+    "mean_violating_4cycles": 0.0
+  },
+  "weights_only": {
+    "instances": 60,
+    "all_have_pne": true,
+    "share_fip": 1.0,
+    "share_exact_potential": 0.03333333333333333,
+    "mean_violating_4cycles": 0.2656111111111111
+  },
+  "heterogeneous": {
+    "instances": 60,
+    "all_have_pne": true,
+    "share_fip": 1.0,
+    "share_exact_potential": 0.08333333333333333,
+    "mean_violating_4cycles": 0.16877777777777775
+  }
+}

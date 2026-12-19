@@ -1,0 +1,45 @@
+\section{Formalisation}
+\label{sec:formal}
+\subsection{Model and assumptions}
+Devices $i\in\{1,\dots,N\}$ choose a resource $r=(k,s)$: channel $k\in\{1..K\}$ and SF $s\in\{7..12\}$, so $R=6K$ resources. Device $i$ sends packets at rate $\lambda_i=1/T_i$ with airtime $\tau_i(s)$ given by the Semtech formula~\cite{semtechan1200} (125\,kHz, CR~4/5, explicit header, CRC, 8-symbol preamble). We make the following assumptions: (A1) one collision domain per (channel, SF) over the whole cell, gateways only determine coverage; (A2) Poisson arrivals; (A3) different SFs are orthogonal and there is no capture in the baseline; (A4) deterministic log-distance path loss with typical SX127x sensitivities, which fixes the minimum SF $s^{\min}_i$ of each device given the online gateways; (A5) energy is the transmit energy $E_i(s)=V I_{tx}\tau_i(s)$ normalised by its SF12 value, $e_i(s)=\tau_i(s)/\tau_i(12)\in(0,1]$.
+
+\subsection{Actions, constraints and utility}
+The action set is $\mathcal A_i=\{(k,s): s\ge s^{\min}_i,\ \lambda_i\tau_i(s)\le\delta(k)\}$, where $\delta(k)$ is the duty-cycle limit of the sub-band of channel $k$ (1\,\% in our plan). A device that cannot meet it even at $s^{\min}_i$ is throttled to the admissible rate. The coupling constraint bounds the offered load of each resource, $G_r=\sum_{j:a_j=r}\lambda_j\tau_j(s_r)\le\Gamma$, with $\Gamma=0.5$ (the ALOHA throughput peak). With $B_r=\sum_{j:a_j=r}\lambda_j$, a packet of $i$ on $r$ survives if no other packet overlaps it (vulnerable window $\tau_i+\tau_j$):
+\begin{equation}
+\mathrm{PDR}_i(a)=\exp\!\Big(-\big[\tau_i(s)(B_r-\lambda_i)+(G_r-\lambda_i\tau_i(s))\big]\Big),\quad r=a_i.
+\end{equation}
+The utility is
+\begin{equation}
+U_i(a)=w_i\,\mathrm{PDR}_i(a)-c\,e_i(s_{a_i}),\qquad c=0.2,
+\end{equation}
+where $w_i$ comes from the knowledge base. Since $\mathrm{PDR}\ge0$ and $e\le1$, $U_i\ge -c$. The agent decides $a^*_i=\arg\max_{a\in\mathcal A_i}U_i(a,a_{-i})$ given the loads it knows.
+
+\subsection{Social welfare and price of anarchy}
+Let $W(a)=\sum_iU_i(a)$ and $a^{\mathrm{opt}}$ a welfare-maximising allocation. Because $W$ can be zero or negative, a ratio of welfares is undefined in general. We therefore shift by the lower bound $c$ per active device, $W'(a)=W(a)+cN_{act}>0$, and define
+\begin{equation}
+\mathrm{PoA}=\frac{W'(a^{\mathrm{opt}})}{\min_{a\in NE}W'(a)}\ \ge1,\quad
+\mathrm{PoS}=\frac{W'(a^{\mathrm{opt}})}{\max_{a\in NE}W'(a)}.
+\end{equation}
+The shift compresses the ratio, so we also report the additive gap $W(a^{\mathrm{opt}})-\min_{NE}W$ and the ratio on the weighted PDR $\sum_iw_i\mathrm{PDR}_i$. Finding the worst equilibrium and the true optimum is hard: we take the minimum over four runs of best-response dynamics from different starts, and the best allocation found by multi-start coordinate ascent (also including the equilibria found). Both are therefore bounds: the reported PoA is a lower bound of the true one. On tiny instances the heuristic optimum is within 2\,\% of brute force.
+
+\subsection{Potential-game analysis}
+\emph{Proposition 1.} If all active devices share $(w,\lambda,L)$, the game admits the exact potential $\Phi(a)=\sum_r\sum_{m=1}^{n_r(a)}u_r(m)$ with $u_r(m)=w\,e^{-2\lambda\tau_r(m-1)}-c\,e_r$, where $n_r$ is the number of users of $r$.
+\emph{Proof sketch.} The payoff of a user of $r$ depends only on $n_r$. When $i$ moves from $r$ to $r'$, only $n_r$ and $n_{r'}$ change and $\Phi(a')-\Phi(a)=u_{r'}(n_{r'}+1)-u_r(n_r)=U_i(a')-U_i(a)$. This is Rosenthal's construction~\cite{rosenthal1973}; a pure Nash equilibrium exists and best-response dynamics terminate. We checked the identity numerically to $10^{-10}$.
+
+With heterogeneous weights, rates or payloads the game is a player-specific weighted game, and Proposition~1 does not apply. We tested it exhaustively on 60 random instances per family (4 or 5 players, 1 or 2 channels): all have a pure Nash equilibrium and an acyclic improvement graph (finite improvement property), but the exact-potential condition holds in only 2/60 (weights differ) and 5/60 (fully heterogeneous) instances. The game is thus not an exact potential game in general; the evidence for an ordinal potential is \emph{empirical on small instances, not a proof}.
+
+\subsection{Coordination algorithms}
+\textbf{Selfish.} Each agent picks the lowest-energy feasible SF and a random channel, ignoring others. \textbf{Nash.} The NS publishes the exact loads; agents best-respond sequentially until no one gains more than $10^{-9}$ (pure Nash equilibrium). \textbf{Centralised.} The NS computes the welfare-maximising allocation by coordinate ascent and sends downlinks. \textbf{Consensus.} Agents share no load information with a server. Each holds a vector $x_i\in\mathbb R^{2R}$ initialised to $N$ times its own contribution $(\lambda_i\tau_i,\lambda_i)$ on its resource, and agents run $M$ rounds of
+\begin{equation}
+x_i\leftarrow x_i+\sum_{j\in\mathcal N_i}w_{ij}(x_j-x_i),\quad w_{ij}=\frac1{1+\max(d_i,d_j)},
+\end{equation}
+on a connected small-world overlay (Metropolis weights, symmetric and doubly stochastic), so $x_i\to(G,B)$ at a geometric rate $|\lambda_2(W)|^t$ \cite{olfati2007}, i.e. about $\ln(1/\varepsilon)/\ln(1/|\lambda_2|)$ rounds for a relative error $\varepsilon$. Then each agent best-responds to its own estimate with an improvement threshold $\varepsilon_{br}$ (an $\varepsilon$-best response, needed because estimation noise makes near-ties flip), and each agent that wants to move does so with probability $p$ (simultaneous moves cause herding). The cycle ends when no agent wants to move (\texttt{converged}) or after a maximum number of iterations (\texttt{timeout}, previous configuration kept). Fig.~\ref{fig:seq} shows one decision cycle from the sensor measurement to the actuator command, including the knowledge-base queries, the consensus loop and the converged/timeout alternative. When an agent crashes, its Last Will reaches the NS, which restarts the iteration with the surviving membership and recomputes the Metropolis weights.
+
+\textbf{Communication cost.} One outer iteration costs $NM$ estimate publications plus the moves. Only devices whose final resource differs from the applied one need a LoRa downlink, so the consensus itself does not use scarce downlink capacity.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.62\textwidth]{figures/uml_sequence.png}
+\caption{Sequence diagram of one decision cycle: observation through the broker, state update $S_t=\mathrm{Model}(S_{t-1},O_t,A_{t-1})$, knowledge-base queries, utility computation, consensus loop, converged/timeout alternative and actuation. The failure case is in the design folder.}
+\label{fig:seq}
+\end{figure*}

@@ -1,0 +1,671 @@
+<?xml version="1.0"?>
+<rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+         xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+         xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+         xmlns:owl="http://www.w3.org/2002/07/owl#"
+         xml:base="http://msid.um5.ac.ma/ontologies/lorawan-kb.owl"
+         xmlns="http://msid.um5.ac.ma/ontologies/lorawan-kb.owl#">
+
+<owl:Ontology rdf:about="http://msid.um5.ac.ma/ontologies/lorawan-kb.owl"/>
+
+<owl:ObjectProperty rdf:about="#inSubBand">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Channel"/>
+  <rdfs:range rdf:resource="#SubBand"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#onChannel">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Resource"/>
+  <rdfs:range rdf:resource="#Channel"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#withSF">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Resource"/>
+  <rdfs:range rdf:resource="#SpreadingFactor"/>
+</owl:ObjectProperty>
+
+<owl:DatatypeProperty rdf:about="#dutyCycleLimit">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#SubBand"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#fMinMHz">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#SubBand"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#fMaxMHz">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#SubBand"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#frequencyMHz">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Channel"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#channelIndex">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Channel"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#sfValue">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#SpreadingFactor"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#sensitivityDbm">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#SpreadingFactor"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#maxRangeKm">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#SpreadingFactor"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#criticalityWeight">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#ApplicationClass"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#payloadBytes">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#ApplicationClass"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#periodSeconds">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#ApplicationClass"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#isCritical">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#ApplicationClass"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#boolean"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#capacityOfferedLoad">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Resource"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#posXkm">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Gateway"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#posYkm">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Gateway"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#online">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Gateway"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#boolean"/>
+</owl:DatatypeProperty>
+
+<owl:Class rdf:about="#SubBand">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Channel">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#SpreadingFactor">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#ApplicationClass">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Resource">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Gateway">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:NamedIndividual rdf:about="#band_K">
+  <rdf:type rdf:resource="#SubBand"/>
+  <dutyCycleLimit rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.001</dutyCycleLimit>
+  <fMinMHz rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">863.0</fMinMHz>
+  <fMaxMHz rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">865.0</fMaxMHz>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#band_L">
+  <rdf:type rdf:resource="#SubBand"/>
+  <dutyCycleLimit rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.01</dutyCycleLimit>
+  <fMinMHz rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">865.0</fMinMHz>
+  <fMaxMHz rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">868.0</fMaxMHz>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#band_M">
+  <rdf:type rdf:resource="#SubBand"/>
+  <dutyCycleLimit rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.01</dutyCycleLimit>
+  <fMinMHz rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">868.0</fMinMHz>
+  <fMaxMHz rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">868.6</fMaxMHz>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#band_N">
+  <rdf:type rdf:resource="#SubBand"/>
+  <dutyCycleLimit rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.001</dutyCycleLimit>
+  <fMinMHz rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">868.7</fMinMHz>
+  <fMaxMHz rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">869.2</fMaxMHz>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#band_P">
+  <rdf:type rdf:resource="#SubBand"/>
+  <dutyCycleLimit rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.1</dutyCycleLimit>
+  <fMinMHz rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">869.4</fMinMHz>
+  <fMaxMHz rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">869.65</fMaxMHz>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#band_Q">
+  <rdf:type rdf:resource="#SubBand"/>
+  <dutyCycleLimit rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.01</dutyCycleLimit>
+  <fMinMHz rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">869.7</fMinMHz>
+  <fMaxMHz rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">870.0</fMaxMHz>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ch0">
+  <rdf:type rdf:resource="#Channel"/>
+  <inSubBand rdf:resource="#band_M"/>
+  <frequencyMHz rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">868.1</frequencyMHz>
+  <channelIndex rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</channelIndex>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ch1">
+  <rdf:type rdf:resource="#Channel"/>
+  <inSubBand rdf:resource="#band_M"/>
+  <frequencyMHz rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">868.3</frequencyMHz>
+  <channelIndex rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</channelIndex>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ch2">
+  <rdf:type rdf:resource="#Channel"/>
+  <inSubBand rdf:resource="#band_M"/>
+  <frequencyMHz rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">868.5</frequencyMHz>
+  <channelIndex rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</channelIndex>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ch3">
+  <rdf:type rdf:resource="#Channel"/>
+  <inSubBand rdf:resource="#band_L"/>
+  <frequencyMHz rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">867.1</frequencyMHz>
+  <channelIndex rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</channelIndex>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ch4">
+  <rdf:type rdf:resource="#Channel"/>
+  <inSubBand rdf:resource="#band_L"/>
+  <frequencyMHz rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">867.3</frequencyMHz>
+  <channelIndex rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">4</channelIndex>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ch5">
+  <rdf:type rdf:resource="#Channel"/>
+  <inSubBand rdf:resource="#band_L"/>
+  <frequencyMHz rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">867.5</frequencyMHz>
+  <channelIndex rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">5</channelIndex>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ch6">
+  <rdf:type rdf:resource="#Channel"/>
+  <inSubBand rdf:resource="#band_L"/>
+  <frequencyMHz rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">867.7</frequencyMHz>
+  <channelIndex rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">6</channelIndex>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ch7">
+  <rdf:type rdf:resource="#Channel"/>
+  <inSubBand rdf:resource="#band_L"/>
+  <frequencyMHz rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">867.9</frequencyMHz>
+  <channelIndex rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">7</channelIndex>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#SF7">
+  <rdf:type rdf:resource="#SpreadingFactor"/>
+  <sfValue rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">7</sfValue>
+  <sensitivityDbm rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">-123.0</sensitivityDbm>
+  <maxRangeKm rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">1.7113283041617808</maxRangeKm>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#SF8">
+  <rdf:type rdf:resource="#SpreadingFactor"/>
+  <sfValue rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">8</sfValue>
+  <sensitivityDbm rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">-126.0</sensitivityDbm>
+  <maxRangeKm rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">2.154434690031884</maxRangeKm>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#SF9">
+  <rdf:type rdf:resource="#SpreadingFactor"/>
+  <sfValue rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">9</sfValue>
+  <sensitivityDbm rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">-129.0</sensitivityDbm>
+  <maxRangeKm rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">2.712272579332028</maxRangeKm>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#SF10">
+  <rdf:type rdf:resource="#SpreadingFactor"/>
+  <sfValue rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">10</sfValue>
+  <sensitivityDbm rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">-132.0</sensitivityDbm>
+  <maxRangeKm rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">3.4145488738336014</maxRangeKm>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#SF11">
+  <rdf:type rdf:resource="#SpreadingFactor"/>
+  <sfValue rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">11</sfValue>
+  <sensitivityDbm rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">-134.5</sensitivityDbm>
+  <maxRangeKm rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">4.136820402388508</maxRangeKm>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#SF12">
+  <rdf:type rdf:resource="#SpreadingFactor"/>
+  <sfValue rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">12</sfValue>
+  <sensitivityDbm rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">-137.0</sensitivityDbm>
+  <maxRangeKm rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">5.011872336272722</maxRangeKm>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#app_alarm">
+  <rdf:type rdf:resource="#ApplicationClass"/>
+  <criticalityWeight rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">3.0</criticalityWeight>
+  <payloadBytes rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">12</payloadBytes>
+  <periodSeconds rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">300.0</periodSeconds>
+  <isCritical rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</isCritical>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#app_alert">
+  <rdf:type rdf:resource="#ApplicationClass"/>
+  <criticalityWeight rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">2.0</criticalityWeight>
+  <payloadBytes rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">16</payloadBytes>
+  <periodSeconds rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">120.0</periodSeconds>
+  <isCritical rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</isCritical>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#app_telemetry">
+  <rdf:type rdf:resource="#ApplicationClass"/>
+  <criticalityWeight rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">1.0</criticalityWeight>
+  <payloadBytes rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">20</payloadBytes>
+  <periodSeconds rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">600.0</periodSeconds>
+  <isCritical rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</isCritical>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#res_c0_s7">
+  <rdf:type rdf:resource="#Resource"/>
+  <onChannel rdf:resource="#ch0"/>
+  <withSF rdf:resource="#SF7"/>
+  <capacityOfferedLoad rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.5</capacityOfferedLoad>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#res_c0_s8">
+  <rdf:type rdf:resource="#Resource"/>
+  <onChannel rdf:resource="#ch0"/>
+  <withSF rdf:resource="#SF8"/>
+  <capacityOfferedLoad rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.5</capacityOfferedLoad>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#res_c0_s9">
+  <rdf:type rdf:resource="#Resource"/>
+  <onChannel rdf:resource="#ch0"/>
+  <withSF rdf:resource="#SF9"/>
+  <capacityOfferedLoad rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.5</capacityOfferedLoad>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#res_c0_s10">
+  <rdf:type rdf:resource="#Resource"/>
+  <onChannel rdf:resource="#ch0"/>
+  <withSF rdf:resource="#SF10"/>
+  <capacityOfferedLoad rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.5</capacityOfferedLoad>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#res_c0_s11">
+  <rdf:type rdf:resource="#Resource"/>
+  <onChannel rdf:resource="#ch0"/>
+  <withSF rdf:resource="#SF11"/>
+  <capacityOfferedLoad rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.5</capacityOfferedLoad>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#res_c0_s12">
+  <rdf:type rdf:resource="#Resource"/>
+  <onChannel rdf:resource="#ch0"/>
+  <withSF rdf:resource="#SF12"/>
+  <capacityOfferedLoad rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.5</capacityOfferedLoad>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#res_c1_s7">
+  <rdf:type rdf:resource="#Resource"/>
+  <onChannel rdf:resource="#ch1"/>
+  <withSF rdf:resource="#SF7"/>
+  <capacityOfferedLoad rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.5</capacityOfferedLoad>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#res_c1_s8">
+  <rdf:type rdf:resource="#Resource"/>
+  <onChannel rdf:resource="#ch1"/>
+  <withSF rdf:resource="#SF8"/>
+  <capacityOfferedLoad rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.5</capacityOfferedLoad>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#res_c1_s9">
+  <rdf:type rdf:resource="#Resource"/>
+  <onChannel rdf:resource="#ch1"/>
+  <withSF rdf:resource="#SF9"/>
+  <capacityOfferedLoad rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.5</capacityOfferedLoad>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#res_c1_s10">
+  <rdf:type rdf:resource="#Resource"/>
+  <onChannel rdf:resource="#ch1"/>
+  <withSF rdf:resource="#SF10"/>
+  <capacityOfferedLoad rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.5</capacityOfferedLoad>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#res_c1_s11">
+  <rdf:type rdf:resource="#Resource"/>
+  <onChannel rdf:resource="#ch1"/>
+  <withSF rdf:resource="#SF11"/>
+  <capacityOfferedLoad rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.5</capacityOfferedLoad>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#res_c1_s12">
+  <rdf:type rdf:resource="#Resource"/>
+  <onChannel rdf:resource="#ch1"/>
+  <withSF rdf:resource="#SF12"/>
+  <capacityOfferedLoad rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.5</capacityOfferedLoad>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#res_c2_s7">
+  <rdf:type rdf:resource="#Resource"/>
+  <onChannel rdf:resource="#ch2"/>
+  <withSF rdf:resource="#SF7"/>
+  <capacityOfferedLoad rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.5</capacityOfferedLoad>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#res_c2_s8">
+  <rdf:type rdf:resource="#Resource"/>
+  <onChannel rdf:resource="#ch2"/>
+  <withSF rdf:resource="#SF8"/>
+  <capacityOfferedLoad rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.5</capacityOfferedLoad>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#res_c2_s9">
+  <rdf:type rdf:resource="#Resource"/>
+  <onChannel rdf:resource="#ch2"/>
+  <withSF rdf:resource="#SF9"/>
+  <capacityOfferedLoad rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.5</capacityOfferedLoad>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#res_c2_s10">
+  <rdf:type rdf:resource="#Resource"/>
+  <onChannel rdf:resource="#ch2"/>
+  <withSF rdf:resource="#SF10"/>
+  <capacityOfferedLoad rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.5</capacityOfferedLoad>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#res_c2_s11">
+  <rdf:type rdf:resource="#Resource"/>
+  <onChannel rdf:resource="#ch2"/>
+  <withSF rdf:resource="#SF11"/>
+  <capacityOfferedLoad rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.5</capacityOfferedLoad>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#res_c2_s12">
+  <rdf:type rdf:resource="#Resource"/>
+  <onChannel rdf:resource="#ch2"/>
+  <withSF rdf:resource="#SF12"/>
+  <capacityOfferedLoad rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.5</capacityOfferedLoad>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#res_c3_s7">
+  <rdf:type rdf:resource="#Resource"/>
+  <onChannel rdf:resource="#ch3"/>
+  <withSF rdf:resource="#SF7"/>
+  <capacityOfferedLoad rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.5</capacityOfferedLoad>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#res_c3_s8">
+  <rdf:type rdf:resource="#Resource"/>
+  <onChannel rdf:resource="#ch3"/>
+  <withSF rdf:resource="#SF8"/>
+  <capacityOfferedLoad rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.5</capacityOfferedLoad>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#res_c3_s9">
+  <rdf:type rdf:resource="#Resource"/>
+  <onChannel rdf:resource="#ch3"/>
+  <withSF rdf:resource="#SF9"/>
+  <capacityOfferedLoad rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.5</capacityOfferedLoad>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#res_c3_s10">
+  <rdf:type rdf:resource="#Resource"/>
+  <onChannel rdf:resource="#ch3"/>
+  <withSF rdf:resource="#SF10"/>
+  <capacityOfferedLoad rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.5</capacityOfferedLoad>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#res_c3_s11">
+  <rdf:type rdf:resource="#Resource"/>
+  <onChannel rdf:resource="#ch3"/>
+  <withSF rdf:resource="#SF11"/>
+  <capacityOfferedLoad rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.5</capacityOfferedLoad>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#res_c3_s12">
+  <rdf:type rdf:resource="#Resource"/>
+  <onChannel rdf:resource="#ch3"/>
+  <withSF rdf:resource="#SF12"/>
+  <capacityOfferedLoad rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.5</capacityOfferedLoad>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#res_c4_s7">
+  <rdf:type rdf:resource="#Resource"/>
+  <onChannel rdf:resource="#ch4"/>
+  <withSF rdf:resource="#SF7"/>
+  <capacityOfferedLoad rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.5</capacityOfferedLoad>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#res_c4_s8">
+  <rdf:type rdf:resource="#Resource"/>
+  <onChannel rdf:resource="#ch4"/>
+  <withSF rdf:resource="#SF8"/>
+  <capacityOfferedLoad rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.5</capacityOfferedLoad>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#res_c4_s9">
+  <rdf:type rdf:resource="#Resource"/>
+  <onChannel rdf:resource="#ch4"/>
+  <withSF rdf:resource="#SF9"/>
+  <capacityOfferedLoad rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.5</capacityOfferedLoad>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#res_c4_s10">
+  <rdf:type rdf:resource="#Resource"/>
+  <onChannel rdf:resource="#ch4"/>
+  <withSF rdf:resource="#SF10"/>
+  <capacityOfferedLoad rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.5</capacityOfferedLoad>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#res_c4_s11">
+  <rdf:type rdf:resource="#Resource"/>
+  <onChannel rdf:resource="#ch4"/>
+  <withSF rdf:resource="#SF11"/>
+  <capacityOfferedLoad rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.5</capacityOfferedLoad>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#res_c4_s12">
+  <rdf:type rdf:resource="#Resource"/>
+  <onChannel rdf:resource="#ch4"/>
+  <withSF rdf:resource="#SF12"/>
+  <capacityOfferedLoad rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.5</capacityOfferedLoad>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#res_c5_s7">
+  <rdf:type rdf:resource="#Resource"/>
+  <onChannel rdf:resource="#ch5"/>
+  <withSF rdf:resource="#SF7"/>
+  <capacityOfferedLoad rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.5</capacityOfferedLoad>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#res_c5_s8">
+  <rdf:type rdf:resource="#Resource"/>
+  <onChannel rdf:resource="#ch5"/>
+  <withSF rdf:resource="#SF8"/>
+  <capacityOfferedLoad rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.5</capacityOfferedLoad>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#res_c5_s9">
+  <rdf:type rdf:resource="#Resource"/>
+  <onChannel rdf:resource="#ch5"/>
+  <withSF rdf:resource="#SF9"/>
+  <capacityOfferedLoad rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.5</capacityOfferedLoad>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#res_c5_s10">
+  <rdf:type rdf:resource="#Resource"/>
+  <onChannel rdf:resource="#ch5"/>
+  <withSF rdf:resource="#SF10"/>
+  <capacityOfferedLoad rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.5</capacityOfferedLoad>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#res_c5_s11">
+  <rdf:type rdf:resource="#Resource"/>
+  <onChannel rdf:resource="#ch5"/>
+  <withSF rdf:resource="#SF11"/>
+  <capacityOfferedLoad rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.5</capacityOfferedLoad>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#res_c5_s12">
+  <rdf:type rdf:resource="#Resource"/>
+  <onChannel rdf:resource="#ch5"/>
+  <withSF rdf:resource="#SF12"/>
+  <capacityOfferedLoad rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.5</capacityOfferedLoad>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#res_c6_s7">
+  <rdf:type rdf:resource="#Resource"/>
+  <onChannel rdf:resource="#ch6"/>
+  <withSF rdf:resource="#SF7"/>
+  <capacityOfferedLoad rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.5</capacityOfferedLoad>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#res_c6_s8">
+  <rdf:type rdf:resource="#Resource"/>
+  <onChannel rdf:resource="#ch6"/>
+  <withSF rdf:resource="#SF8"/>
+  <capacityOfferedLoad rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.5</capacityOfferedLoad>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#res_c6_s9">
+  <rdf:type rdf:resource="#Resource"/>
+  <onChannel rdf:resource="#ch6"/>
+  <withSF rdf:resource="#SF9"/>
+  <capacityOfferedLoad rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.5</capacityOfferedLoad>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#res_c6_s10">
+  <rdf:type rdf:resource="#Resource"/>
+  <onChannel rdf:resource="#ch6"/>
+  <withSF rdf:resource="#SF10"/>
+  <capacityOfferedLoad rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.5</capacityOfferedLoad>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#res_c6_s11">
+  <rdf:type rdf:resource="#Resource"/>
+  <onChannel rdf:resource="#ch6"/>
+  <withSF rdf:resource="#SF11"/>
+  <capacityOfferedLoad rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.5</capacityOfferedLoad>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#res_c6_s12">
+  <rdf:type rdf:resource="#Resource"/>
+  <onChannel rdf:resource="#ch6"/>
+  <withSF rdf:resource="#SF12"/>
+  <capacityOfferedLoad rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.5</capacityOfferedLoad>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#res_c7_s7">
+  <rdf:type rdf:resource="#Resource"/>
+  <onChannel rdf:resource="#ch7"/>
+  <withSF rdf:resource="#SF7"/>
+  <capacityOfferedLoad rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.5</capacityOfferedLoad>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#res_c7_s8">
+  <rdf:type rdf:resource="#Resource"/>
+  <onChannel rdf:resource="#ch7"/>
+  <withSF rdf:resource="#SF8"/>
+  <capacityOfferedLoad rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.5</capacityOfferedLoad>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#res_c7_s9">
+  <rdf:type rdf:resource="#Resource"/>
+  <onChannel rdf:resource="#ch7"/>
+  <withSF rdf:resource="#SF9"/>
+  <capacityOfferedLoad rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.5</capacityOfferedLoad>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#res_c7_s10">
+  <rdf:type rdf:resource="#Resource"/>
+  <onChannel rdf:resource="#ch7"/>
+  <withSF rdf:resource="#SF10"/>
+  <capacityOfferedLoad rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.5</capacityOfferedLoad>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#res_c7_s11">
+  <rdf:type rdf:resource="#Resource"/>
+  <onChannel rdf:resource="#ch7"/>
+  <withSF rdf:resource="#SF11"/>
+  <capacityOfferedLoad rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.5</capacityOfferedLoad>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#res_c7_s12">
+  <rdf:type rdf:resource="#Resource"/>
+  <onChannel rdf:resource="#ch7"/>
+  <withSF rdf:resource="#SF12"/>
+  <capacityOfferedLoad rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.5</capacityOfferedLoad>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#gw0">
+  <rdf:type rdf:resource="#Gateway"/>
+  <posXkm rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">1.2</posXkm>
+  <posYkm rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</posYkm>
+  <online rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</online>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#gw1">
+  <rdf:type rdf:resource="#Gateway"/>
+  <posXkm rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">-0.5999999999999998</posXkm>
+  <posYkm rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">1.0392304845413265</posYkm>
+  <online rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</online>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#gw2">
+  <rdf:type rdf:resource="#Gateway"/>
+  <posXkm rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">-0.6000000000000005</posXkm>
+  <posYkm rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">-1.039230484541326</posYkm>
+  <online rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</online>
+</owl:NamedIndividual>
+
+
+</rdf:RDF>

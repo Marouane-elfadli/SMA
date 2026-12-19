@@ -1,0 +1,37 @@
+@startuml sequence_compact
+skinparam dpi 220
+skinparam shadowing false
+skinparam defaultFontSize 11
+skinparam sequenceMessageAlign center
+skinparam ParticipantPadding 12
+hide footbox
+participant "Sensor" as S
+participant "Broker\n(MQTT)" as B
+participant "EndDevice\nAgent" as E
+participant "Knowledge\nBase" as K
+participant "NetworkServer\nAgent" as N
+participant "Actuator" as A
+S -> B : event/up (O_t)
+B -> E : O_t
+E -> E : S_t = Model(S_t-1, O_t, A_t-1)
+E -> K : duty limit, w_i, SF_min, capacity
+K --> E : parameters
+B -> E : channel/+/load (retained)
+E -> E : U_i(a) for all a in A_i
+loop until converged or timeout
+  E -> B : consensus/c/estimate
+  B -> E : neighbour estimates
+  E -> E : x_i <- x_i + sum w_ij (x_j - x_i)
+end
+E -> B : consensus/c/choice
+B -> N : choices
+alt converged
+  N -> B : cycle = converged
+else timeout
+  N -> B : cycle = timeout (keep config)
+end
+N -> B : command/down (QoS 1)
+B -> A : command
+A --> B : state (retained)
+B -> N : applied state
+@enduml

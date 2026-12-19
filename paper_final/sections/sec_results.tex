@@ -1,0 +1,106 @@
+\section{Results and Discussion}
+\label{sec:results}
+\subsection{RQ3: PDR versus density}
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{figures/f1_pdr_vs_density.pdf}
+\caption{Measured PDR versus the number of devices, nominal (left) and stress (right) load. Bars: 95\,\% CI over 10 seeds.}
+\label{fig:pdr}
+\end{figure}
+Under nominal load the PDR stays above 0.93 up to 1\,000 devices even without coordination, so the benefit of coordination is small (selfish 0.933, Nash 0.949 at $N{=}1000$). Under stress load the density effect is strong: the selfish PDR falls from 0.936 ($N{=}100$) to 0.510 ($N{=}1000$), and coordination recovers 7--8 points at $N{=}500$--1\,000 (Nash and consensus 0.586 at $N{=}1000$). Nash and consensus are statistically indistinguishable, as expected since the consensus fixed point is an $\varepsilon$-Nash equilibrium (max regret 0.006--0.008 in all runs). Coordination also equalises devices: the Jain index of the per-device PDR rises from 0.939 to 0.999 at $N{=}1000$. The price is energy: Nash devices move to larger SFs, and the energy per received packet rises from 12.2 to 16.0\,mJ (+31\,\%) at $N{=}1000$ (Fig.~\ref{fig:fair}). With $c{=}0.2$ the utility trades this energy for PDR; a larger $c$ would keep devices closer to the selfish profile.
+
+\subsection{RQ1: price of anarchy}
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{figures/f2_poa.pdf}
+\caption{Price of anarchy (shifted welfare, worst of 4 Nash equilibria over the best heuristic optimum) versus density.}
+\label{fig:poa}
+\end{figure}
+The PoA, computed with the shifted welfare $W'=W+cN_\text{act}$ of Section~\ref{sec:formal}, is close to 1: 1.002 at $N{=}100$ and 1.035 at $N{=}1000$ under stress; under nominal load it never exceeds 1.003 (Fig.~\ref{fig:poa}). The price of stability is nearly identical (1.035), so equilibrium selection hardly matters: the four random starts give four distinct equilibria of almost equal welfare. The absolute welfare gap nevertheless grows (35.6 utility units at $N{=}1000$), because it scales with the number of devices. Both the worst equilibrium and the optimum are heuristic, so the reported PoA is a \emph{lower bound} of the true one. Two observations temper the good news. First, the centralised optimum maximises the device-weighted welfare, which favours critical devices: its per-packet PDR is \emph{lower} than Nash (0.550 vs 0.586 at $N{=}1000$) while its alarm PDR is much higher (0.749 vs 0.628). The two objectives differ, and the result is a design choice rather than a defect. Second, the centralised scenario needs about 1.5 times more downlinks than Nash (753 vs 487 at $N{=}1000$).
+
+\begin{table}[t]
+\caption{Price of anarchy (shifted welfare), price of stability and additive welfare gap, mean over 10 seeds.}
+\label{tab:poa}
+\centering\small
+\begin{tabular}{llcccc}
+\toprule
+load & $N$ & PoA & PoS & gap & PoA on $w\cdot$PDR\\
+\midrule
+nominal & 100 & 1.000 & 1.000 & 0.07 & 1.001\\
+nominal & 1000 & 1.003 & 1.003 & 5.2 & 1.004\\
+stress & 100 & 1.002 & 1.001 & 0.28 & 1.002\\
+stress & 250 & 1.007 & 1.007 & 2.5 & 1.007\\
+stress & 500 & 1.015 & 1.014 & 9.2 & 1.015\\
+stress & 750 & 1.025 & 1.025 & 21.4 & 1.028\\
+stress & 1000 & 1.035 & 1.035 & 35.6 & 1.041\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{RQ2: consensus convergence, cost and failures}
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{figures/f3_consensus_rate.pdf}
+\caption{Metropolis averaging on Watts--Strogatz overlays: rounds to $10^{-3}$ relative error (left, capped at 400 for degree~2) and $|\lambda_2|$ (right).}
+\label{fig:rate}
+\end{figure}
+\emph{Rate.} The averaging error decays as $|\lambda_2|^t$; $|\lambda_2|$ increases with $N$ and decreases with the overlay degree (Fig.~\ref{fig:rate}). Reaching $10^{-3}$ takes 83 rounds at $N{=}100$ and 150 rounds at $N{=}1000$ for degree 8, and 229 and 389 rounds for degree 4; degree 2 does not reach it within 400 rounds. \emph{Cost.} Because every outer iteration restarts the averaging, the control plane is expensive: 18 million MQTT publishes at $N{=}1000$ against about 7\,300 for Nash with a global load view (Table~\ref{tab:e6stress}). The iterations to convergence grow with $N$ (21.7 at $N{=}100$, 119 at $N{=}1000$). \emph{Negative results.} The sensitivity study shows that the scheme is fragile: with $N{=}100$, $M{=}20$ rounds do not converge within 60 iterations, and $M\ge150$ is needed; at $N{=}500$ with degree 4 no setting converged, and only degree 8 with $p{=}0.05$ did; at $N{=}1000$, 2--3 seeds with 60 iterations did not converge in the grid we tried (the full runs in Table~\ref{tab:e6stress} do converge with 150 iterations and degree 8). A tracking variant, which keeps the estimates across rounds and injects the change of one's own contribution, never converged in 1\,500 rounds (max regret 0.085--0.716), although it recovers 54--85\,\% of the Nash welfare gain. Consensus is therefore realistic only as an approximate, slow coordination layer.
+
+\emph{Gateway failure.} We remove one or two of the three gateways. With the ring layout and a 3\,km radius no device loses all coverage, because gateways overlap, but the SF grows by 0.5 (one failure) and 1.4 (two failures) on average. At $N{=}1000$ the stale allocation loses 5 points of PDR after a double failure (0.579 $\to$ 0.528); re-running Nash or consensus restores 0.578, i.e.\ the pre-failure level, with 2.9 sweeps or 84 consensus iterations. A single failure is almost harmless and re-optimisation even slightly improves the PDR (0.601) because the set of SFs shifts.
+
+\begin{table}[t]
+\caption{Gateway failure, stress load: mean PDR (analytic) before the failure, with the stale allocation, and after re-optimisation. f1 / f2: single / double gateway failure.}
+\label{tab:fail}
+\centering\small
+\begin{tabular}{rlcccc}
+\toprule
+$N$ & fail. & before & stale & Nash & consensus\\
+\midrule
+100 & f1 & 0.952 & 0.951 & 0.956 & 0.956\\
+100 & f2 & 0.952 & 0.936 & 0.949 & 0.949\\
+500 & f1 & 0.765 & 0.759 & 0.780 & 0.780\\
+500 & f2 & 0.765 & 0.715 & 0.758 & 0.758\\
+1000 & f1 & 0.579 & 0.576 & 0.601 & 0.601\\
+1000 & f2 & 0.579 & 0.528 & 0.578 & 0.578\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{RQ4: criticality and channels}
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{figures/f4_criticality.pdf}
+\caption{PDR of alarm and telemetry devices for three weight profiles (Nash, stress).}
+\label{fig:crit}
+\end{figure}
+Giving alarms a weight of 3 instead of 1 raises their PDR advantage over telemetry from +2.9 to +5.0 points at $N{=}500$ and from +4.5 to +5.9 points at $N{=}1000$, without changing the global PDR (Fig.~\ref{fig:crit}). Raising the weights to 10/3/1 brings no further gain: the action set is small and the benefit saturates, because the only lever of an agent is its SF and channel. Prioritisation is thus real but modest; with equal weights alarms are already slightly ahead (+2.9 points at $N{=}500$), an effect we attribute to the differences in payload and period between classes but did not isolate. A stronger priority would need additional mechanisms (reserved resources, repetition) that are outside this game.
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{figures/f7_channels.pdf}
+\caption{Number of channels $K$ at $N{=}1000$ (stress): radio PDR of Nash and centralised, and PoA.}
+\label{fig:chan}
+\end{figure}
+Adding channels is the most effective lever (Fig.~\ref{fig:chan}): the Nash PDR rises from 0.196 ($K{=}1$) to 0.822 ($K{=}8$). The PoA is largest for intermediate $K$ (1.036 at $K{=}2$), where the coordination problem is hardest.
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{figures/f5_fairness_energy.pdf}
+\caption{Fairness (Jain index of the PDR) and energy per received packet for the four scenarios.}
+\label{fig:fair}
+\end{figure}
+
+\input{tables/e6stress}
+
+\subsection{RQ5: learning agents and Contract Net}
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{figures/f8_scenarios.pdf}
+\caption{Seven scenarios at $N{=}1000$, stress load: PDR of all packets and of alarms (left), and PDR against the number of control-plane publishes on a logarithmic axis (right).}
+\label{fig:scen}
+\end{figure}
+Table~\ref{tab:e6stress} and Fig.~\ref{fig:scen} compare all scenarios. \emph{Q-learning.} Under stress, independent agents with resource-level feedback reach a PDR of 0.580 (Q) and 0.573 (Double-Q) at $N{=}1000$ and 0.764/0.762 at $N{=}500$, i.e.\ between selfish (0.510, 0.717) and Nash (0.586, 0.771). Expressed as a share of the Nash welfare gain, the default learner recovers 0.80 ($N{=}500$) and 0.84 ($N{=}1000$) (Table~\ref{tab:ablation}). The ablation is clear: asynchronous activation is what makes it work (synchronous exploration recovers 0.19 at $N{=}500$ and needs 30--60 times more changes), and the KB mask matters (without it devices choose forbidden resources 35\,000--56\,000 times). A lower activation probability, 0.05, is even better (0.89 and 0.95) and halves the changes; an alpha decay helps slightly; more epochs or a different discount do not matter; \emph{Double-Q is not better than single Q} (0.80 vs 0.83 and 0.84 vs 0.89, within the confidence intervals). The learned profiles are not equilibria: the largest unilateral gain left is 0.4 (at $N{=}500$) to 0.8 ($N{=}1000$) utility units. Training involves thousands of resource changes (Table~\ref{tab:switches}), each of which would be a downlink.
+\input{tables/ablation}
+\input{tables/switches}
+\emph{Contract Net.} With the automatic admission level the CNP reaches the Nash PDR (0.770 vs 0.771 at $N{=}500$, 0.586 vs 0.586 at $N{=}1000$) with 24\,761 and 64\,364 messages, against 5.8 and 17.9 million for consensus, in 7 to 48 rounds per trial. The admission level matters (Table~\ref{tab:cnpphi}): a fixed $\varphi\ge0.7$ gives 64--90\,\% of the Nash welfare and only small values (0.05--0.5 at $N{=}1000$) reach 99.5\,\%, at the cost of forced placements. The auto grid obtains the best of them but multiplies the messages by 5--6 (all trials are counted). CNP gives the lowest alarm PDR among the equal-PDR mechanisms (0.611 vs 0.628 for Nash at $N{=}1000$) although critical devices bid first; at the end it needs more downlinks than Nash (792 vs 487) because its allocation starts from scratch. Its maximum regret is smaller than the learners' but not zero (0.03--0.18).
+\input{tables/cnpphi}
+\emph{Nominal load.} When the channel is not congested (Table~\ref{tab:e6nominal}, $N{=}1000$) CNP (0.950), Nash (0.949) and consensus (0.949) improve slightly on selfish (0.933), whereas the learners are worse (0.924, 0.923) and use four times the energy per received packet (26--27 vs 6.8\,mJ), because exploration pushes devices to large SFs. This is a negative result that limits the use of learning to congested networks.
+\input{tables/e6nominal}

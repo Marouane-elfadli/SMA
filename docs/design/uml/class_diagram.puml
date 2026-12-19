@@ -1,0 +1,176 @@
+@startuml class_diagram
+title LoRaWAN-MAS - UML class diagram
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam linetype ortho
+skinparam classFontSize 11
+hide empty members
+
+package "Agents" {
+  abstract class Agent {
+    # id : str
+    # kb : KnowledgeBase
+    # mqtt : MqttClient
+    + alive : bool
+    + start() : void
+    + stop(crash : bool) : void
+    {abstract} # setup_subscriptions() : void
+  }
+  abstract class UtilityAgent {
+    # utility : UtilityFunction
+    {abstract} + decide(beliefs) : int
+  }
+  class EndDeviceAgent {
+    + eui : str
+    + app : str
+    + critical : bool
+    + state : dict
+    + decide(G, B) : int   // a* = argmax_a U(a)
+    + propose(cycle, r) : void
+    + update_state(obs) : void   // S_t = Model(S_t-1, O_t, A_t-1)
+    + publish_measurement() : void
+    + publish_state() : void
+  }
+  class GatewayAgent {
+    + position_km : tuple
+    + received : int
+    + collisions : int
+    + publish_stats(rx, coll) : void
+  }
+  class NetworkServerAgent {
+    + cycle : int
+    + offline : set
+    + downlinks_sent : int
+    + publish_loads(G, B) : void
+    + send_downlink(app, eui, r) : void
+    + announce(what) : void
+  }
+  class ApplicationAgent {
+    + app : str
+    + criticality : float
+    + n_up : int
+    + n_alarm : int
+  }
+}
+
+package "Devices" {
+  class Sensor {
+    + kind : str
+    + unit : str
+    + read() : float
+    + alarm_triggered() : bool
+  }
+  class Actuator {
+    + channel : int
+    + sf : int
+    + last_cycle : int
+    + apply(channel, sf, cycle) : bool
+  }
+}
+
+package "Knowledge" {
+  class KnowledgeBase {
+    + duty_cycle_limit(channel) : float
+    + criticality(app) : float
+    + capacity(channel, sf) : float
+    + sensitivity_dbm(sf) : float
+    + sf_min_at(x, y) : int
+    + allowed_actions(app, sf_min, K) : list
+    + set_gateway_status(gw, online) : void
+  }
+  class Ontology <<OWL, Owlready2>> {
+    SubBand, Channel, SpreadingFactor
+    ApplicationClass, Resource, Gateway
+  }
+  class UtilityFunction {
+    + w : float
+    + c : float
+    + __call__(pdr, e_norm) : float
+  }
+}
+
+package "Communication" {
+  class MqttClient {
+    + client_id : str
+    + host : str
+    + port : int
+    + connect() : void
+    + publish(topic, msg, qos, retain) : void
+    + subscribe(filter, callback, qos) : void
+    + set_will(topic, msg) : void
+    + kill() : void
+  }
+  class Message {
+    + ts : str
+    + source : str
+    + valeur : any
+    + unite : str
+    + sf : int
+    + channel : int
+    + cycle : int
+    + to_json() : str
+    + from_json(payload) : Message
+  }
+}
+
+package "Coordination" {
+  abstract class Strategy {
+    {abstract} + decide(game, i, a_i, G, B, rng) : int
+    {abstract} + allocate(game, rng) : AllocationResult
+  }
+  class SelfishStrategy
+  class NashStrategy
+  class ConsensusStrategy {
+    + rounds_per_iter : int
+    + p_update : float
+  }
+  class CentralizedStrategy
+  abstract class ConsensusAlgorithm {
+    {abstract} + weights(graph) : dict
+    {abstract} + local_update(x_i, nbr, w_i, i) : array
+    + run(x0, graph, rounds) : (array, list)
+  }
+  class AverageConsensus
+  class "CongestionGame" as Game <<Game>> {
+    + N : int
+    + R : int
+    + loads(a) : (G, B)
+    + pdr(a) : array
+    + utilities(a) : array
+    + welfare(a) : float
+    + best_response(i, a_i, G, B) : int
+    + nash_dynamics(a0, rng) : NashResult
+    + central_optimum(rng) : array
+    + is_nash(a) : bool
+  }
+}
+
+Agent <|-- UtilityAgent
+UtilityAgent <|-- EndDeviceAgent
+Agent <|-- GatewayAgent
+Agent <|-- NetworkServerAgent
+Agent <|-- ApplicationAgent
+
+Agent *-- "1" MqttClient : owns >
+Agent o-- "1" KnowledgeBase : queries >
+UtilityAgent *-- "1" UtilityFunction
+EndDeviceAgent *-- "1" Sensor
+EndDeviceAgent *-- "1" Actuator
+EndDeviceAgent o-- "1" Strategy : uses >
+EndDeviceAgent ..> Game : reads own parameters
+NetworkServerAgent ..> Game : aggregates loads
+NetworkServerAgent "1" o-- "1..*" GatewayAgent : monitors
+NetworkServerAgent "1" o-- "0..*" EndDeviceAgent : configures by downlink
+ApplicationAgent "1" o-- "0..*" EndDeviceAgent : serves
+
+KnowledgeBase *-- "1" Ontology
+MqttClient ..> Message : serialises
+
+Strategy <|-- SelfishStrategy
+Strategy <|-- NashStrategy
+Strategy <|-- ConsensusStrategy
+Strategy <|-- CentralizedStrategy
+ConsensusStrategy o-- "1" ConsensusAlgorithm
+ConsensusAlgorithm <|-- AverageConsensus
+Strategy ..> Game : evaluates
+@enduml

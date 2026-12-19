@@ -1,0 +1,53 @@
+@startuml sequence_decision_cycle
+title Decision cycle: from sensor measurement to actuator command
+skinparam shadowing false
+skinparam sequenceMessageAlign center
+autonumber
+participant "Sensor" as S
+participant "MQTT broker\n(Mosquitto)" as B
+participant "EndDeviceAgent" as E
+participant "KnowledgeBase" as K
+participant "NetworkServerAgent" as N
+participant "Actuator" as A
+
+== 1. Observation O_t through the broker ==
+S -> B : publish application/{app}/device/{eui}/event/up\n(QoS 0; alarms on .../event/alarm, QoS 1)
+B -> E : deliver measurement O_t
+
+== 2. Internal state ==
+E -> E : S_t = Model(S_t-1, O_t, A_t-1)
+
+== 3. Knowledge-base queries ==
+E -> K : duty_cycle_limit(channel), criticality(app), sf_min_at(x, y), capacity(channel, sf)
+K --> E : delta_max, w_i, SF_min, capacity
+E -> E : allowed actions A_i = {(k, s) : s >= SF_min, ToA(s)/T_i <= delta_max}
+
+== 4. Utilities ==
+B -> E : lora/channel/+/load (retained, QoS 1) -> belief (G, B)
+E -> E : U_i(a) = w_i * PDR_i(a) - c * E_i(s)  for every a in A_i
+
+== 5. Consensus iterations ==
+loop until converged or round budget exhausted (cycle c)
+  E -> B : publish lora/consensus/{c}/estimate/{eui}  (QoS 1)
+  B -> E : estimates of the overlay neighbours
+  E -> E : x_i <- x_i + sum_j w_ij (x_j - x_i)
+end
+E -> E : a*_i = argmax_a U_i(a | load estimate)
+E -> B : publish lora/consensus/{c}/choice/{eui} = (channel, SF)  (QoS 1)
+B -> N : choices of all agents
+
+== 6. Termination ==
+alt convergence reached (no agent wants to change)
+  N -> B : publish sma/ns/cycle = "converged"  (retained)
+else maximum delay exceeded
+  N -> B : publish sma/ns/cycle = "timeout"  (retained)
+  N -> N : keep previous configuration (no downlink)
+end
+
+== 7. Actuation ==
+N -> B : publish application/{app}/device/{eui}/command/down = (channel, SF, cycle)  (QoS 1)
+B -> A : deliver command (downlink)
+A -> A : apply(channel, sf, cycle)  (idempotent on cycle id)
+A --> B : publish application/{app}/device/{eui}/state  (retained, QoS 1)
+B -> N : real applied state
+@enduml

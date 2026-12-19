@@ -1,0 +1,26 @@
+\begin{table*}[t]
+\caption{All seven coordination scenarios, stress load, analytic PDR (the packet-level simulation agrees within 0.002--0.004; 10 seeds, mean $\pm$ 95\,\% CI for the packet PDR). DL: downlinks to reconfigure devices at the end; Pub.: control-plane MQTT publishes (for Q-learning: load reports of the training epochs; the online learning phase additionally causes the reconfigurations of Table~\ref{tab:switches}).}
+\label{tab:e6stress}
+\centering\small
+\begin{tabular}{rlccccrr}
+\toprule
+$N$ & scenario & PDR (packets) & PDR alarms & E/rx [mJ] & Jain & DL & Pub.\\
+\midrule
+500 & Selfish & 0.717 $\pm$0.006 & 0.740 & 8.7 & 0.987 & 0 & --\\
+500 & Nash & 0.771 $\pm$0.003 & 0.807 & 12.0 & 0.999 & 207 & 2\,450\\
+500 & Consensus & 0.771 $\pm$0.003 & 0.805 & 12.1 & 1.000 & 190 & 5\,812\,801\\
+500 & Centralised & 0.756 $\pm$0.004 & 0.858 & 11.5 & 0.997 & 363 & 500\\
+500 & Q-Learning & 0.764 $\pm$0.002 & 0.785 & 12.4 & 0.997 & 266 & 7\,200\\
+500 & Double-Q (async) & 0.762 $\pm$0.004 & 0.788 & 12.6 & 0.996 & 262 & 7\,200\\
+500 & CNP & 0.770 $\pm$0.003 & 0.784 & 12.2 & 1.000 & 392 & 24\,761\\
+\midrule
+1000 & Selfish & 0.510 $\pm$0.008 & 0.543 & 12.2 & 0.939 & 0 & --\\
+1000 & Nash & 0.586 $\pm$0.005 & 0.628 & 16.0 & 0.999 & 487 & 7\,381\\
+1000 & Consensus & 0.586 $\pm$0.005 & 0.629 & 16.1 & 0.999 & 427 & 17\,865\,809\\
+1000 & Centralised & 0.550 $\pm$0.006 & 0.749 & 16.2 & 0.976 & 753 & 1\,000\\
+1000 & Q-Learning & 0.580 $\pm$0.005 & 0.609 & 16.8 & 0.988 & 565 & 7\,200\\
+1000 & Double-Q (async) & 0.573 $\pm$0.006 & 0.610 & 17.0 & 0.981 & 560 & 7\,200\\
+1000 & CNP & 0.586 $\pm$0.005 & 0.611 & 16.1 & 0.999 & 792 & 64\,364\\
+\bottomrule
+\end{tabular}
+\end{table*}

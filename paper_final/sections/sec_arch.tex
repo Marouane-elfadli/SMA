@@ -1,0 +1,72 @@
+\section{Multi-Agent Architecture and Coordination Mechanisms}
+\label{sec:arch}
+\subsection{Agents and components}
+Fig.~\ref{fig:class} shows the class diagram (the complete diagram with attributes and methods is in the design folder). An abstract \texttt{Agent} owns an \texttt{MqttClient} and queries the \texttt{KnowledgeBase}. \texttt{UtilityAgent} adds a \texttt{UtilityFunction} and the decision rule $a^*=\arg\max_a U(a)$. Four agents specialise it: the \texttt{EndDeviceAgent} (a software twin of one sensor, with its \texttt{Sensor} and \texttt{Actuator}), the \texttt{GatewayAgent}, the \texttt{NetworkServerAgent} (NS) and the \texttt{ApplicationAgent}. The coordination algorithm is a \texttt{Strategy} (selfish, Nash, consensus, centralised, Q-learning or CNP), so the same agent code runs all scenarios. A real LoRa device does not speak MQTT and receives downlinks only after an uplink, so end-device agents run at the edge and one downlink per reconfigured device carries the final decision.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/uml_class.png}
+\caption{Condensed UML class diagram: inheritance of agents, composition of sensor, actuator and MQTT client, and the Strategy pattern for coordination.}
+\label{fig:class}
+\end{figure}
+
+\subsection{Knowledge base}
+The knowledge base is an OWL ontology built with Owlready2 (consistency checked with HermiT). It stores the EU868 sub-bands and duty-cycle limits, the channel plan, SF characteristics, the three application classes (alarm $w{=}3$, alert $w{=}2$, telemetry $w{=}1$, with payload and period), the capacity of each (channel, SF) resource and the gateway status. Agents query it for their duty-cycle limit, criticality weight, minimum SF given the online gateways, and capacity; a rule layer derives their allowed actions. Example: for the alert class (120\,s period), SF12 violates the 1\,\% duty cycle while SF7 does not. The ontology is also exported as Prolog rules.
+
+\subsection{MQTT design}
+All coordination messages use MQTT~3.1.1~\cite{mqtt311} through a Mosquitto broker. Table~\ref{tab:topics} lists the topic tree. QoS~0 is used for periodic data that the next sample supersedes. QoS~1 is used for alarms, commands, loads, consensus messages and liveness, because their loss would bias decisions or hide an alarm. QoS~2 is not needed: commands carry a cycle identifier and are idempotent. Loads, applied states, the cycle control topic and the agent status are \emph{retained}, so a late joiner or a restarted NS obtains the latest value at once. Each agent connects with a Last Will \texttt{offline} on \texttt{sma/agent/\{id\}/statut}; a crash without DISCONNECT makes the broker publish it, which the NS uses to remove the agent from the consensus overlay. Consensus starts in two phases (prepare, ready, iter) because estimates published before a neighbour has subscribed are lost. All payloads share one JSON schema (timestamp, source, value, unit, plus optional SF, channel, cycle, round), validated on reception. Authentication, TLS and per-topic ACL are provided as broker configuration but were not exercised in the experiments.
+
+\begin{table*}[t]
+\caption{MQTT topics. \texttt{A} = \texttt{application/\{app\}/device/\{eui\}}. Wildcards: \texttt{A/event/+} matches uplinks and alarms, \texttt{lora/channel/\#} the loads of all channels, \texttt{sma/agent/+/statut} the liveness of all agents.}
+\label{tab:topics}
+\centering\small
+\begin{tabular}{llcc}
+\toprule
+Topic & Role & QoS & Retained\\
+\midrule
+\texttt{A/event/up} & periodic uplink (telemetry, alert) & 0 & no\\
+\texttt{A/event/alarm} & critical uplink & 1 & no\\
+\texttt{A/command/down} & downlink: new (channel, SF), cycle id & 1 & no\\
+\texttt{A/state} & real configuration applied by the actuator & 1 & yes\\
+\texttt{lora/gateway/\{id\}/stats} & gateway statistics & 0 & no\\
+\texttt{lora/channel/\{id\}/load} & load vector of a channel (round in payload) & 1 & yes\\
+\texttt{lora/consensus/\{c\}/estimate/\{eui\}} & consensus estimate vector & 1 & no\\
+\texttt{lora/consensus/\{c\}/choice/\{eui\}} & proposed (channel, SF), wants-to-move flag & 1 & no\\
+\texttt{lora/consensus/\{c\}/ready/\{eui\}} & overlay subscriptions active & 1 & no\\
+\texttt{sma/ns/cycle} & cycle control (prepare, iter, converged, timeout) & 1 & yes\\
+\texttt{lora/cnp/\{r\}/cfp} & CNP call for proposals of round $r$ (loads, $\varphi\Gamma$) & 1 & no\\
+\texttt{lora/cnp/\{r\}/bid/\{eui\}} & CNP bid (resource, value) & 1 & no\\
+\texttt{lora/cnp/\{r\}/award/\{eui\}} & CNP award or refusal & 1 & no\\
+\texttt{sma/agent/\{id\}/statut} & online/offline (offline set by the Last Will) & 1 & yes\\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\subsection{Coordination mechanisms and their justification}
+\label{sec:justif}
+Table~\ref{tab:mech} summarises who decides, what is exchanged and why each mechanism is in the study. Selfish is the zero-coordination baseline. Nash best response is the game-theoretic reference with a global load view. Consensus removes the global observer. The centralised allocation maximises the device-weighted welfare. Q-learning removes the need to model the game at all. CNP is the classical multi-agent allocation protocol; it is chosen because it matches the NS/device hierarchy of LoRaWAN, where the server is the natural manager and the downlink is the scarce resource.
+\begin{table}[t]
+\caption{Coordination mechanisms. Info: what a device needs; Msg.: order of magnitude of control messages per allocation.}
+\label{tab:mech}
+\centering\footnotesize\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}p{1.45cm}p{1.9cm}p{2.1cm}p{2.2cm}@{}}
+\toprule
+Mechanism & Decider & Info & Msg.\\
+\midrule
+Selfish & device & own link & none\\
+Nash & devices, sequential & exact loads (NS) & $O(\text{moves})$\\
+Consensus & devices, peers & overlay estimates & $O(N M\,\text{iter})$\\
+Central. & NS & all devices & $N$ reports\\
+Q-learning & devices, independent & resource success rates & $R$ per epoch\\
+CNP & NS (manager) + bids & CFP, own utility & $O(N)$ per round\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{CNP over MQTT.} Fig.~\ref{fig:cnp} shows one round. The NS publishes the CFP on \texttt{lora/cnp/\{r\}/cfp}; each device agent, subscribed to \texttt{lora/cnp/+/cfp}, answers on \texttt{.../bid/\{eui\}} (a bid with value $-10^{9}$ if nothing fits); the NS collects the bids, then publishes the award or refusal on \texttt{.../award/\{eui\}}. The live implementation (\texttt{live.py}) produces the same allocation as the offline strategy for the same inputs (checked by a test with 24 agents). \textbf{Q-learning over MQTT.} Only the per-resource success rates need to be broadcast; in a real deployment each resource change would additionally require a downlink, which is why the number of changes during training is reported.
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/cnp_sequence.pdf}
+\caption{One round of the Contract Net Protocol between the network server (manager) and device agents.}
+\label{fig:cnp}
+\end{figure}

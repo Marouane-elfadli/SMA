@@ -1,0 +1,18 @@
+\begin{table*}[t]
+\caption{Nominal load, $N{=}1000$ (10 seeds): learning does not help when the channel is not congested.}
+\label{tab:e6nominal}
+\centering\small
+\begin{tabular}{rlccccrr}
+\toprule
+$N$ & scenario & PDR (packets) & PDR alarms & E/rx [mJ] & Jain & DL & Pub.\\
+\midrule
+1000 & Selfish & 0.933 $\pm$0.002 & 0.939 & 6.8 & 1.000 & 0 & --\\
+1000 & Nash & 0.949 $\pm$0.001 & 0.961 & 10.1 & 1.000 & 389 & 4\,710\\
+1000 & Consensus & 0.949 $\pm$0.001 & 0.959 & 10.2 & 1.000 & 225 & 4\,755\,268\\
+1000 & Centralised & 0.947 $\pm$0.001 & 0.970 & 13.0 & 1.000 & 715 & 1\,000\\
+1000 & Q-Learning & 0.924 $\pm$0.006 & 0.927 & 26.1 & 0.995 & 608 & 7\,200\\
+1000 & Double-Q (async) & 0.923 $\pm$0.007 & 0.924 & 27.2 & 0.995 & 597 & 7\,200\\
+1000 & CNP & 0.950 $\pm$0.001 & 0.953 & 13.8 & 1.000 & 814 & 25\,032\\
+\bottomrule
+\end{tabular}
+\end{table*}

@@ -1,9 +1,15 @@
 # Spectrum and Duty-Cycle Sharing in Dense LoRaWAN Networks
 
+[![CI](https://github.com/Marouane-elfadli/SMA/actions/workflows/ci.yml/badge.svg)](https://github.com/Marouane-elfadli/SMA/actions/workflows/ci.yml)
+
 **Utility-Based End Devices and Congestion Games.** Subject No. 22, Master MSID S3, *Multi-Agent Systems applied to IoT*.
 Amine Aheddare, Mohamed Wassim Haimoudi, Marouane El Fadli.
 
 This repository contains the code, data and scripts behind our article (`paper_final/`). Every number quoted below comes from the article and can be regenerated from the CSV files in `experiments/results/`.
+
+![Left: packets delivered by each of the seven mechanisms with 1000 devices under stress. Right: the same delivery ratio against the number of control messages](experiments/figures/f8_scenarios.png)
+
+*1000 devices under stress. Left: share of packets delivered, for all traffic and for alarms. Right: what that costs in control messages.*
 
 ## 1. The problem
 

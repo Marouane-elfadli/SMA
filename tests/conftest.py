@@ -17,15 +17,15 @@ def _free_port() -> int:
 
 
 @pytest.fixture()
-def broker(tmp_path_factory):
+def broker():
     """Fresh real Mosquitto broker per test (no retained-message leakage between tests)."""
     exe = shutil.which("mosquitto")
     if exe is None:
         pytest.skip("mosquitto not installed")
     port = _free_port()
-    conf = tmp_path_factory.mktemp("mosq") / "mosquitto.conf"
-    conf.write_text(f"listener {port} 127.0.0.1\nallow_anonymous true\npersistence false\n")
-    proc = subprocess.Popen([exe, "-c", str(conf)], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    # Without a config file, Mosquitto 2 listens on localhost only, accepts anonymous clients and keeps nothing on
+    # disk. A config file in /tmp cannot be used everywhere: on the GitHub runners the broker did not start with one.
+    proc = subprocess.Popen([exe, "-p", str(port)], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     for _ in range(50):
         try:
             socket.create_connection(("127.0.0.1", port), timeout=0.2).close()
